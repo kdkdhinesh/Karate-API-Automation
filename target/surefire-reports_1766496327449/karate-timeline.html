@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"pool-1-thread-1","id":1},{"content":"pool-1-thread-2","id":2},{"content":"pool-1-thread-3","id":3},{"content":"pool-1-thread-4","id":4},{"content":"pool-1-thread-5","id":5}];
+var items = [{"id":1,"group":1,"content":"Features\/API_DELETE_Sample[1:11]","start":1766496198517,"end":1766496200736,"title":"Features\/API_DELETE_Sample[1:11] 18:53:18.517-18:53:20.736 Sample test case for DELETE request","className":"failed"},{"id":2,"group":2,"content":"Features\/API_GET_Sample[1:11]","start":1766496198517,"end":1766496200747,"title":"Features\/API_GET_Sample[1:11] 18:53:18.517-18:53:20.747 Sample test case for GET request"},{"id":3,"group":3,"content":"Features\/API_GET_Sample[2:21]","start":1766496198517,"end":1766496200774,"title":"Features\/API_GET_Sample[2:21] 18:53:18.517-18:53:20.774 Sample test case for GET request2"},{"id":4,"group":4,"content":"Features\/API_POST_Sample[1:11]","start":1766496198517,"end":1766496200747,"title":"Features\/API_POST_Sample[1:11] 18:53:18.517-18:53:20.747 Sample test case for POST request"},{"id":5,"group":5,"content":"Features\/API_POST_Sample[2:21]","start":1766496198517,"end":1766496200777,"title":"Features\/API_POST_Sample[2:21] 18:53:18.517-18:53:20.777 Sample test case for POST request2"},{"id":6,"group":1,"content":"Features\/API_POST_Sample[3:33]","start":1766496200745,"end":1766496202050,"title":"Features\/API_POST_Sample[3:33] 18:53:20.745-18:53:22.050 Sample test case for POST request3"},{"id":7,"group":2,"content":"Features\/API_PUT_Sample[1:11]","start":1766496200756,"end":1766496202047,"title":"Features\/API_PUT_Sample[1:11] 18:53:20.756-18:53:22.047 Sample test case for PUT request"},{"id":8,"group":4,"content":"Features\/API_PUT_Sample[2:21]","start":1766496200756,"end":1766496202050,"title":"Features\/API_PUT_Sample[2:21] 18:53:20.756-18:53:22.050 Sample test case for PUT request2"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
