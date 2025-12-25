@@ -9,7 +9,7 @@ Feature: Sample test case for DELETE request
 
   #without Backgound
   Scenario: Sample test case for DELETE request
-  	* def endPoint = baseUrl + '/users/31'
+  	* def endPoint = baseUrl + '/users/35'
   	* url endPoint
     * method DELETE
     * status 200
