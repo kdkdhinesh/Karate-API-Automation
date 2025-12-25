@@ -1,10 +1,8 @@
 pipeline {
-    agent {
-        label 'build-pod-au-dlm-preingestion-dev' 
-    }
+    agent any
     
     environment {
-        // Use the credentials ID you created earlier
+        // Ensure 'gitlab-auth' exists in Jenkins Credentials
         GITLAB_CREDS = credentials('gitlab-auth')
         ENV = "QA"
     }
@@ -12,19 +10,18 @@ pipeline {
     stages {
         stage('Setup and Build') {
             steps {
-                container('mvnjdk17') {
-                    script {
-                        // The comma between tags acts as an "OR" operator
-                        // This will run any scenario marked with @get OR @post OR @put OR @delete
-                        def karateTags = "@get,@post,@put,@delete"
-                        
-                        sh """
-                            mvn clean test \
-                            -Dkarate.env=${ENV} \
-                            -Dkarate.options="--tags ${karateTags}" \
-                            -DargLine="-Dkarate.env=${ENV}"
-                        """
-                    }
+
+                script {
+                    def karateTags = "@get,@post,@put,@delete"
+                    
+                    // Use 'bat' for Windows, 'sh' for Linux/Mac
+                    // Since you are on Windows, I used 'bat' here.
+                    bat """
+                        mvn clean test ^
+                        -Dkarate.env=${ENV} ^
+                        -Dkarate.options="--tags ${karateTags}" ^
+                        -DargLine="-Dkarate.env=${ENV}"
+                    """
                 }
             }
         }
